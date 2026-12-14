@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7efe4">
+  <meta name="description" content="Маленькая история о большой любви.">
+  <title>Our Little Story — наша история</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#home">little things <span>♥</span></a>
+    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="#her">О тебе</a><a href="#us">О нас</a><a href="#pets">Наша банда</a><a href="#letters">Письма</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cover section" id="home">
+      <div class="cover-sticker sticker-one">made with love</div>
+      <div class="cover-inner">
+        <p class="eyebrow">SPECIAL EDITION · 20 DECEMBER</p>
+        <h1>Для самой<br><em>особенной Адель</em></h1>
+        <p class="cover-copy">Я собрал здесь маленькие кусочки нашего большого счастья.<br>Адель, листай не спеша — здесь всё про тебя. ♡</p>
+        <a class="button" href="#her">Открыть наш альбом <span>↘</span></a>
+        <p class="handwritten cover-note">P.S. лучше смотреть со звуком</p>
+      </div>
+      <div class="cover-polaroid rotate-right">
+        <div class="photo-placeholder"><span>ваше<br>любимое<br>фото</span></div>
+        <small>my favourite human</small>
+      </div>
+      <span class="doodle heart-doodle">♡</span><span class="doodle sparkle">✳</span>
+    </section>
+
+    <section class="intro section" id="her">
+      <div class="section-heading">
+        <span class="chapter">01 / THE MAIN CHARACTER</span>
+        <h2>Вообще-то,<br><em>это всё о тебе</em></h2>
+      </div>
+      <div class="intro-grid">
+        <div class="polaroid rotate-left"><div class="photo-placeholder tall"><span>ЕЁ<br>ФОТО</span></div><small>the birthday girl ✿</small></div>
+        <div class="note-card">
+          <span class="tape"></span>
+          <p class="handwritten">Небольшое напоминание:</p>
+          <h3>Адель, ты невероятная.</h3>
+          <p>Тут появится небольшой текст о ней: за что ты её ценишь, какие у неё забавные привычки, что делает её именно ею.</p>
+          <ul class="facts">
+            <li><b>Любит:</b> [добавим позже]</li>
+            <li><b>Умеет:</b> [добавим позже]</li>
+            <li><b>Особенная суперсила:</b> [добавим позже]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="memories section" id="us">
+      <div class="section-heading centered">
+        <span class="chapter">02 / YOU & ME</span>
+        <h2>История,<br><em>которую мы пишем вместе</em></h2>
+        <p>Некоторые моменты хочется поставить на паузу. Вот несколько таких.</p>
+      </div>
+      <div class="memory-grid">
+        <article class="memory-card"><div class="photo-placeholder"><span>ФОТО 01</span></div><p class="handwritten">С чего всё началось</p><p>[Расскажем историю вашего знакомства]</p></article>
+        <article class="memory-card offset"><div class="photo-placeholder"><span>ФОТО 02</span></div><p class="handwritten">Тот самый день</p><p>[Ваше любимое совместное воспоминание]</p></article>
+        <article class="memory-card"><div class="photo-placeholder"><span>ФОТО 03</span></div><p class="handwritten">И ещё миллион впереди</p><p>[Мечты, планы и маленькие традиции]</p></article>
+      </div>
+      <div class="quote-strip"><span>“</span> С тобой даже обычные дни становятся любимыми. <span>”</span></div>
+    </section>
+
+    <section class="pets section" id="pets">
+      <div class="section-heading">
+        <span class="chapter">03 / OUR LITTLE GANG</span>
+        <h2>Наша маленькая<br><em>банда</em></h2>
+        <p>Те самые хвостатые (или не очень) участники нашей истории.</p>
+      </div>
+      <div class="pet-grid">
+        <div class="pet-card"><div class="photo-placeholder"><span>ПИТОМЕЦ 1</span></div><h3>[Имя]</h3><p>[Характер, смешная привычка и почему мы его обожаем]</p></div>
+        <div class="pet-card"><div class="photo-placeholder"><span>ПИТОМЕЦ 2</span></div><h3>[Имя]</h3><p>[Добавим ещё одного участника вашей банды]</p></div>
+      </div>
+    </section>
+
+    <section class="letters section" id="letters">
+      <div class="section-heading centered">
+        <span class="chapter">04 / WORDS FROM YOUR PEOPLE</span>
+        <h2>Тебе кое-кто<br><em>хочет сказать</em></h2>
+        <p>Здесь будут письма и поздравления от самых близких людей.</p>
+      </div>
+      <div class="envelopes">
+        <button class="envelope" data-letter="friend">✉ <span>От друзей</span><small>нажми, чтобы открыть</small></button>
+        <button class="envelope" data-letter="family">✉ <span>От семьи</span><small>нажми, чтобы открыть</small></button>
+        <button class="envelope" data-letter="siblings">✉ <span>От брата и сестёр</span><small>нажми, чтобы открыть</small></button>
+      </div>
+      <div class="letter-content" hidden aria-live="polite">
+        <button class="close-letter" aria-label="Закрыть">×</button>
+        <p class="handwritten" id="letter-from">Письмо</p>
+        <p id="letter-text"></p>
+      </div>
+    </section>
+
+    <section class="finale section" id="finale">
+      <span class="chapter">05 / ONE LAST THING</span>
+      <h2>А теперь<br><em>от меня</em></h2>
+      <p class="final-copy">Я мог бы написать ещё тысячу слов, но некоторые вещи хочется сказать лично.</p>
+      <div class="video-frame">
+        <video id="birthday-video" controls playsinline preload="metadata" poster="assets/photos/video-poster.jpg">
+          <source src="assets/video/birthday-message.mp4" type="video/mp4">
+          Твой браузер не поддерживает видео.
+        </video>
+        <div class="video-hint">Здесь будет твоё видео-поздравление</div>
+      </div>
+      <p class="handwritten signoff">С днём рождения, моя любимая. ♡</p>
+      <p class="tiny">С любовью, [твоё имя] · 20.12</p>
+    </section>
+  </main>
+
+  <footer><span>made with love, just for you</span><span>♡ 20·12 ♡</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>

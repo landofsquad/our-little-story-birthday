@@ -19,3 +19,10 @@
 .drive-frame{aspect-ratio:16/9;background:#302724;overflow:hidden;position:relative}.drive-frame iframe{width:100%;height:100%;border:0;display:block}.video-placeholder{height:100%;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;color:#e8d8cc;background:radial-gradient(circle at 50% 45%,#65504a,#28211f 75%);font-size:12px;letter-spacing:.5px}.play-mark{width:48px;height:48px;border:1px solid #e8d8cc;border-radius:50%;display:grid;place-items:center;padding-left:3px;color:#f0b9b1;font-size:17px}
 .video-caption{padding:13px 8px 0}.video-caption .handwritten{font-size:21px;margin:0}.video-caption h4{font-family:'Playfair Display',serif;font-weight:500;font-size:20px;margin:1px 0 0}.video-empty{grid-column:1/-1;text-align:center;color:var(--muted);line-height:1.8;background:#fffaf2;padding:30px;box-shadow:var(--shadow)}.drive-note{text-align:center;color:var(--muted);font-size:11px;line-height:1.7;margin:30px auto 0;max-width:560px}
 @media(max-width:760px){.video-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:42px}.video-category{min-height:132px;padding:16px 9px}.video-category strong{font-size:16px}.video-category small{font-size:9px}.video-grid{grid-template-columns:1fr;max-width:480px;gap:20px}.video-placeholder{min-height:180px}.video-greetings{padding-left:20px;padding-right:20px}}
+.photo-placeholder img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+}

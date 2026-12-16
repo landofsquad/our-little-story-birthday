@@ -3,24 +3,64 @@ const VIDEOS = {
     { title: "От мамы и папы", link: "" },
   ],
   friends: [
-    { title: "От лучшей подруги Веры", link: "https://drive.google.com/file/d/1V9y8emAaRvFgjoR3LzUFHh7nPJgRdrf_/view?usp=drivesdk" },
+    { title: "От лучшей подруги Веры", link: "videos/vera.mp4" },
   ],
   siblings: [
     { title: "От братьев и сестёр", link: "" },
   ]
 };
 
-const MY_VIDEO = "https://drive.google.com/file/d/1_l6jZjvrG5eFfkiHmsdtgFHK3DRhJ39r/view?usp=drivesdk";
+const MY_VIDEO = "videos/artem.mp4";
 
 function driveId(link) {
   const m = String(link).match(/\/d\/([\w-]+)|[?&]id=([\w-]+)/);
   return m ? (m[1] || m[2]) : "";
 }
 
+function localVideo(src, title) {
+  const wrap = document.createElement("div");
+  wrap.className = "player";
+
+  const video = document.createElement("video");
+  video.src = src;
+  video.poster = src.replace(/\.mp4$/, ".jpg");
+  video.preload = "none";
+  video.title = title;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "play-button";
+  button.setAttribute("aria-label", "Смотреть: " + title);
+  button.textContent = "▶";
+
+  // Одно нажатие: видео сразу играет на весь экран
+  button.addEventListener("click", () => {
+    video.controls = true;
+    button.hidden = true;
+    video.play();
+    if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+  });
+  video.addEventListener("play", () => {
+    button.hidden = true;
+    document.querySelectorAll("video").forEach(v => { if (v !== video) v.pause(); });
+  });
+  video.addEventListener("ended", () => {
+    if (document.fullscreenElement === video) document.exitFullscreen();
+    else if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen();
+    button.hidden = false;
+  });
+
+  wrap.append(video, button);
+  return wrap;
+}
+
+const isFile = link => /\.mp4$/i.test(link);
+
 document.addEventListener("DOMContentLoaded", () => {
   const prepare = list => list
     .map(v => ({ ...v, driveId: driveId(v.link) }))
-    .filter(v => v.driveId);
+    .filter(v => v.driveId || isFile(v.link));
 
   const categories = {
     parents: { title: "От родителей", kicker: "С любовью, от самых близких", videos: prepare(VIDEOS.parents) },
@@ -39,13 +79,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const frame = document.createElement("div");
     frame.className = "drive-frame";
 
-    const iframe = document.createElement("iframe");
-    iframe.src = `https://drive.google.com/file/d/${encodeURIComponent(video.driveId)}/preview`;
-    iframe.title = video.title || "Видеопоздравление";
-    iframe.allow = "autoplay; fullscreen; picture-in-picture";
-    iframe.allowFullscreen = true;
-    iframe.loading = "lazy";
-    frame.appendChild(iframe);
+    if (isFile(video.link)) {
+      frame.className = "file-frame";
+      frame.appendChild(localVideo(video.link, video.title));
+    } else {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://drive.google.com/file/d/${encodeURIComponent(video.driveId)}/preview`;
+      iframe.title = video.title || "Видеопоздравление";
+      iframe.allow = "autoplay; fullscreen; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+      frame.appendChild(iframe);
+    }
 
     const caption = document.createElement("div");
     caption.className = "video-caption";
@@ -111,7 +156,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const myId = driveId(MY_VIDEO);
   const box = document.getElementById("my-video");
-  if (myId && box) {
+  if (box && isFile(MY_VIDEO)) {
+    box.classList.add("file");
+    box.appendChild(localVideo(MY_VIDEO, "Моё поздравление"));
+    box.hidden = false;
+  } else if (myId && box) {
     const iframe = document.createElement("iframe");
     iframe.src = `https://drive.google.com/file/d/${myId}/preview`;
     iframe.title = "Моё поздравление";

@@ -10,7 +10,7 @@ const VIDEOS = {
   ]
 };
 
-const MY_VIDEO = "videos/artem.mp4";
+const MY_VIDEO = "videos/artem-2.mp4";
 
 function driveId(link) {
   const m = String(link).match(/\/d\/([\w-]+)|[?&]id=([\w-]+)/);

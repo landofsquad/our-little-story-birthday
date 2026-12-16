@@ -4,7 +4,7 @@ const VIDEOS = {
   ],
   friends: [
     { title: "От лучшей подруги Веры", link: "videos/vera.mp4" },
-    { title: "От друга Адиля", link: "videos/adil.mp4" },
+    { title: "От друга Адиля", link: "videos/adil-2.mp4" },
   ],
   siblings: [
     { title: "От Дили, Руслана и Холли", link: "videos/dilya.mp4" },

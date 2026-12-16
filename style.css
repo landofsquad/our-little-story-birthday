@@ -43,3 +43,10 @@
 .pet-card .photo-placeholder{aspect-ratio:.9}
 .pet-card img[src$="cat.jpg"]{object-position:50% 55%}
 .pet-card img[src$="rats.jpg"]{object-position:65% 70%}
+
+.moments-grid{columns:3 240px;column-gap:28px;max-width:1000px;margin:auto}
+.moment{break-inside:avoid;margin:0 0 28px;padding:11px 11px 14px;background:#fffaf4;box-shadow:var(--shadow);transform:rotate(-1.5deg)}
+.moment:nth-child(even){transform:rotate(1.5deg)}
+.moment img{display:block;width:100%;height:auto}
+.moment figcaption{font-family:'Caveat',cursive;font-size:22px;text-align:center;margin-top:8px}
+@media(max-width:600px){.moments-grid{columns:2;column-gap:14px}.moment{margin-bottom:16px;padding:7px 7px 9px}.moment figcaption{font-size:17px}}

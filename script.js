@@ -10,6 +10,7 @@ const VIDEOS = {
     { title: "От друга Николая", link: "videos/nikolay.mp4" },
     { title: "От друга Никиты", link: "videos/nikita-2.mp4" },
     { title: "От подруги Златы", link: "videos/zlata.mp4" },
+    { title: "От друга Алима", link: "videos/alim.mp4" },
   ],
   siblings: [
     { title: "От Дили, Руслана и Холли", link: "videos/dilya.mp4" },

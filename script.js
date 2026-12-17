@@ -183,7 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // ── Фоновая музыка ──────────────────────────────────────────
 // Положи mp3 в папку music/ и впиши путь, например "music/song.mp3".
 // Пока пусто, кнопка музыки не показывается.
-const MUSIC = "";
+const MUSIC = "music/song.mp3";
 
 (function () {
   if (!MUSIC) return;

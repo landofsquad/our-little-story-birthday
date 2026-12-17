@@ -56,3 +56,6 @@
 .play-button{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:2px solid #fff;background:#a65053e6;color:#fff;font-size:28px;padding-left:6px;cursor:pointer}
 .play-button[hidden]{display:none}
 .my-video.file{aspect-ratio:auto;background:none;box-shadow:none}
+.music-toggle{position:fixed;right:16px;bottom:16px;z-index:50;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:#a65053e6;color:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 14px #0003;display:flex;align-items:center;justify-content:center}
+.music-toggle.off{background:#8a7a7ae6}
+.music-toggle.off::after{content:"";position:absolute;width:30px;height:2px;background:#fff;transform:rotate(-45deg)}

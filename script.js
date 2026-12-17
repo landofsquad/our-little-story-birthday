@@ -178,3 +178,87 @@ document.addEventListener("DOMContentLoaded", () => {
 
   showCategory(filled[0] || "parents");
 });
+
+
+// ── Фоновая музыка ──────────────────────────────────────────
+// Положи mp3 в папку music/ и впиши путь, например "music/song.mp3".
+// Пока пусто, кнопка музыки не показывается.
+const MUSIC = "";
+
+(function () {
+  if (!MUSIC) return;
+
+  const audio = new Audio(MUSIC);
+  audio.loop = true;
+  audio.preload = "none";
+  audio.volume = 0.35;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "music-toggle";
+  button.textContent = "♪";
+
+  let started = false;   // музыка уже запускалась
+  let muted = false;     // человек сам выключил её кнопкой
+
+  const videoPlaying = () =>
+    Array.from(document.querySelectorAll("video")).some(v => !v.paused && !v.ended);
+
+  function render() {
+    const on = !audio.paused;
+    button.classList.toggle("off", !on);
+    button.setAttribute("aria-label", on ? "Выключить музыку" : "Включить музыку");
+    button.setAttribute("aria-pressed", String(on));
+  }
+
+  function play() {
+    if (muted || videoPlaying() || document.hidden) return;
+    const p = audio.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+
+  // Первое касание на странице запускает музыку (браузеры не разрешают раньше)
+  function firstGesture(e) {
+    if (started) return;
+    if (e.target.closest && e.target.closest(".music-toggle")) return;
+    started = true;
+    play();
+  }
+  ["pointerdown", "touchend", "keydown", "click"].forEach(t =>
+    document.addEventListener(t, firstGesture, { passive: true })
+  );
+
+  button.addEventListener("click", () => {
+    started = true;
+    if (!audio.paused) {
+      muted = true;
+      audio.pause();
+    } else {
+      muted = false;
+      play();
+    }
+    render();
+  });
+
+  audio.addEventListener("play", render);
+  audio.addEventListener("pause", render);
+
+  // Видео включилось: музыка на паузу. Видео закончилось или остановлено: музыка дальше.
+  document.addEventListener("play", e => {
+    if (e.target.tagName === "VIDEO") audio.pause();
+  }, true);
+  ["pause", "ended"].forEach(t =>
+    document.addEventListener(t, e => {
+      if (e.target.tagName === "VIDEO" && started) play();
+    }, true)
+  );
+
+  // Телефон заблокирован или вкладка скрыта: пауза, потом продолжить
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) audio.pause();
+    else if (started) play();
+  });
+
+  document.body.appendChild(button);
+  render();
+})();

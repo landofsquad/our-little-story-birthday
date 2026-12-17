@@ -3,13 +3,13 @@ const VIDEOS = {
     { title: "От мамы и папы", link: "" },
   ],
   friends: [
-    { title: "От лучшей подруги Веры", link: "videos/vera.mp4" },
+    { title: "От лучшей подруги Веры", link: "videos/vera-2.mp4" },
     { title: "От друга Адиля", link: "videos/adil-2.mp4" },
     { title: "От подруги Даши", link: "videos/dasha.mp4" },
     { title: "От подруги Сабины", link: "videos/sabina.mp4" },
-    { title: "От друга Николая", link: "videos/nikolay.mp4" },
+    { title: "От друга Николая", link: "videos/nikolay-2.mp4" },
     { title: "От друга Никиты", link: "videos/nikita-2.mp4" },
-    { title: "От подруги Златы", link: "videos/zlata.mp4" },
+    { title: "От подруги Златы", link: "videos/zlata-2.mp4" },
     { title: "От друга Алима", link: "videos/alim.mp4" },
   ],
   siblings: [
@@ -17,7 +17,7 @@ const VIDEOS = {
   ]
 };
 
-const MY_VIDEO = "videos/artem-2.mp4";
+const MY_VIDEO = "videos/artem-3.mp4";
 
 function driveId(link) {
   const m = String(link).match(/\/d\/([\w-]+)|[?&]id=([\w-]+)/);

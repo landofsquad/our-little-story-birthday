@@ -11,7 +11,7 @@ const VIDEOS = {
     { title: "От друга Мадияра", link: "videos/madiyar.mp4" },
   ],
   family: [
-    { title: "От мамы и брата Камиля", link: "videos/mama-kamil.mp4" },
+    { title: "От мамы и Камиля", link: "videos/mama-kamil.mp4" },
     { title: "От Дили, Руслана и Холли", link: "videos/dilya.mp4" },
   ]
 };

@@ -1,7 +1,4 @@
 const VIDEOS = {
-  parents: [
-    { title: "От мамы и папы", link: "" },
-  ],
   friends: [
     { title: "От лучшей подруги Веры", link: "videos/vera-2.mp4" },
     { title: "От друга Адиля", link: "videos/adil-2.mp4" },
@@ -13,7 +10,8 @@ const VIDEOS = {
     { title: "От друга Алима", link: "videos/alim.mp4" },
     { title: "От друга Мадияра", link: "videos/madiyar.mp4" },
   ],
-  siblings: [
+  family: [
+    { title: "От мамы и брата Камиля", link: "videos/mama-kamil.mp4" },
     { title: "От Дили, Руслана и Холли", link: "videos/dilya.mp4" },
   ]
 };
@@ -71,9 +69,8 @@ document.addEventListener("DOMContentLoaded", () => {
     .filter(v => v.driveId || isFile(v.link));
 
   const categories = {
-    parents: { title: "От родителей", kicker: "С любовью, от самых близких", videos: prepare(VIDEOS.parents) },
     friends: { title: "От друзей", kicker: "С любовью и огромной улыбкой", videos: prepare(VIDEOS.friends) },
-    siblings: { title: "От братьев и сестёр", kicker: "Семейное тепло и секреты", videos: prepare(VIDEOS.siblings) }
+    family: { title: "От семьи", kicker: "Семейное тепло и самые родные голоса", videos: prepare(VIDEOS.family) }
   };
 
   const categoryButtons = document.querySelectorAll(".video-category");
@@ -178,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
     box.hidden = false;
   }
 
-  showCategory(filled[0] || "parents");
+  showCategory(filled[0] || "friends");
 });
 
 
